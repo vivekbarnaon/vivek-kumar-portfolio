@@ -22,13 +22,20 @@ function SkillCard({ id, category, badge, icon, iconColor, skills, className = "
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`relative overflow-hidden p-6 sm:p-7 rounded-2xl border transition-all duration-300 bg-[#13141f]/80 backdrop-blur-sm sketch-border flex flex-col justify-between group ${
+      className={`relative p-6 sm:p-7 rounded-2xl border transition-all duration-300 bg-[#0f1018]/90 backdrop-blur-md flex flex-col justify-between group ${
         isHovered
-          ? "border-indigo-500 shadow-[0_15px_35px_rgba(99,102,241,0.2)] -translate-y-1.5"
+          ? "border-indigo-500/60 shadow-[0_20px_45px_rgba(99,102,241,0.18)] -translate-y-1.5"
           : "border-white/10 hover:border-white/20"
       } ${className}`}
     >
-      <div className="sketch-tape opacity-0 group-hover:opacity-100 transition-opacity" />
+      {/* Corner Reticle Brackets */}
+      <span className="pointer-events-none absolute -top-[1px] -left-[1px] h-3.5 w-3.5 border-t-2 border-l-2 border-indigo-400/70 rounded-tl-sm transition-colors group-hover:border-indigo-400" />
+      <span className="pointer-events-none absolute -top-[1px] -right-[1px] h-3.5 w-3.5 border-t-2 border-r-2 border-sky-400/70 rounded-tr-sm transition-colors group-hover:border-sky-400" />
+      <span className="pointer-events-none absolute -bottom-[1px] -left-[1px] h-3.5 w-3.5 border-b-2 border-l-2 border-sky-400/70 rounded-bl-sm transition-colors group-hover:border-sky-400" />
+      <span className="pointer-events-none absolute -bottom-[1px] -right-[1px] h-3.5 w-3.5 border-b-2 border-r-2 border-amber-400/70 rounded-br-sm transition-colors group-hover:border-amber-400" />
+
+      {/* Top Gradient Accent Line */}
+      <div className="pointer-events-none absolute top-0 inset-x-8 h-[2px] bg-gradient-to-r from-transparent via-indigo-500/70 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
 
       {/* Card Header */}
       <div>
@@ -69,9 +76,14 @@ function SkillCard({ id, category, badge, icon, iconColor, skills, className = "
       </div>
 
       {/* Bottom status */}
-      <div className="pt-4 mt-5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-        <span className="text-indigo-400/80">✎ VERIFIED_STACK</span>
-        <span className="group-hover:text-slate-200 transition-colors">PROD_READY</span>
+      <div className="pt-4 mt-5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <span className="text-indigo-400/90 flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          VERIFIED_STACK
+        </span>
+        <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] group-hover:text-slate-200 transition-colors">
+          PROD_READY
+        </span>
       </div>
     </div>
   );
@@ -117,13 +129,13 @@ export default function SkillsMatrix() {
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: false, margin: "-80px" }}
         transition={{ duration: 0.6 }}
         className="mb-12"
       >
         <div className="flex items-center gap-2 text-xs font-mono text-indigo-400 mb-2">
           <Pencil className="w-3.5 h-3.5" />
-          <span>MODULE // 01.TOOLKIT</span>
+          <span>MODULE // 02.TOOLKIT</span>
         </div>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div>
@@ -149,7 +161,7 @@ export default function SkillsMatrix() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="lg:col-span-1"
         >
@@ -168,7 +180,7 @@ export default function SkillsMatrix() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.5, delay: 0.2 }}
           className="lg:col-span-1"
         >
@@ -187,7 +199,7 @@ export default function SkillsMatrix() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.5, delay: 0.3 }}
           className="lg:col-span-1"
         >
@@ -202,39 +214,6 @@ export default function SkillsMatrix() {
           />
         </motion.div>
 
-        {/* Full-width Engineering Methodologies */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="md:col-span-2 lg:col-span-3"
-        >
-          <div className="p-6 sm:p-7 rounded-2xl border border-white/10 bg-[#13141f]/80 sketch-border hover:border-indigo-500/50 transition-all flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-indigo-400" />
-                <span className="text-xs font-mono text-indigo-400 font-semibold">SPECIALIZED METHODOLOGIES</span>
-              </div>
-              <h4 className="text-base font-mono font-bold text-white">
-                Numerical Optimization &amp; High-Throughput Event Systems
-              </h4>
-              <p className="text-xs font-mono text-slate-400">
-                Applied engineering in radiation dose pathway analysis, Newton-Raphson solvers, and sub-10ms multiplayer game engines.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2 self-start md:self-auto">
-              {architecture.map((item) => (
-                <span
-                  key={item.name}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#0c0d12] border border-white/15 text-slate-200 font-mono text-xs hover:border-indigo-400 hover:text-white transition-colors"
-                >
-                  {item.name}
-                </span>
-              ))}
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

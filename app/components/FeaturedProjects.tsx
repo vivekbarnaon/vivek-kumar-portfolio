@@ -16,7 +16,8 @@ import {
   Bot,
   Activity,
   Award,
-  Mic
+  Mic,
+  ShieldCheck,
 } from "lucide-react";
 
 function GithubIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
@@ -75,15 +76,18 @@ function ProjectCard({
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay: index * 0.15 }}
-      className={`group relative flex flex-col justify-between p-6 sm:p-8 rounded-2xl border bg-[#13141f]/85 backdrop-blur-md sketch-border transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(99,102,241,0.2)] ${
-        featured
-          ? "border-indigo-500/40 shadow-[0_10px_30px_rgba(99,102,241,0.12)] lg:col-span-2"
-          : "border-white/10 hover:border-indigo-500/60"
-      }`}
+      viewport={{ once: false, margin: "-80px" }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className="group relative flex flex-col justify-between p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#0f1018]/90 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-indigo-500/50 hover:shadow-[0_20px_45px_rgba(99,102,241,0.18)]"
     >
-      <div className="sketch-tape opacity-0 group-hover:opacity-100 transition-opacity" />
+      {/* Corner Reticle Brackets */}
+      <span className="pointer-events-none absolute -top-[1px] -left-[1px] h-4 w-4 border-t-2 border-l-2 border-indigo-400/70 rounded-tl-sm transition-colors group-hover:border-indigo-400" />
+      <span className="pointer-events-none absolute -top-[1px] -right-[1px] h-4 w-4 border-t-2 border-r-2 border-sky-400/70 rounded-tr-sm transition-colors group-hover:border-sky-400" />
+      <span className="pointer-events-none absolute -bottom-[1px] -left-[1px] h-4 w-4 border-b-2 border-l-2 border-sky-400/70 rounded-bl-sm transition-colors group-hover:border-sky-400" />
+      <span className="pointer-events-none absolute -bottom-[1px] -right-[1px] h-4 w-4 border-b-2 border-r-2 border-amber-400/70 rounded-br-sm transition-colors group-hover:border-amber-400" />
+
+      {/* Top Gradient Accent Line */}
+      <div className="pointer-events-none absolute top-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-indigo-500/70 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
 
       {/* Header */}
       <div>
@@ -253,6 +257,33 @@ export default function FeaturedProjects() {
       liveLink: "https://fresh-track-pro-orcin.vercel.app",
       githubCommand: "$ git clone /FreshTrack-Pro",
       githubLink: "https://github.com/vivekbarnaon/FreshTrack-Pro"
+    },
+    {
+      title: "BrandGuard AI: Brand Governance & Compliance",
+      category: "GEN_AI RAG COMPLIANCE PLATFORM",
+      specNumber: "PRJ_04",
+      featured: true,
+      icon: <ShieldCheck className="w-6 h-6 text-emerald-400" />,
+      iconBg: "bg-emerald-500/10 border-emerald-500/30",
+      architectureHighlight: "Google Gemini + RAG + Semantic Search (Human-in-the-Loop)",
+      bullets: [
+        "AI-powered brand governance platform that evaluates submitted content against official brand guidelines using RAG and semantic search.",
+        "Identifies potential compliance violations with evidence-backed explanations and generates AI-powered correction suggestions via Google Gemini.",
+        "Produces structured compliance reports while keeping final content approval under human reviewer control."
+      ],
+      techStack: [
+        "Google Gemini",
+        "RAG",
+        "Semantic Search",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vercel"
+      ],
+      liveCommand: "$ ./launch_brandguard.sh",
+      liveLink: "https://branomi-ai.vercel.app/",
+      githubCommand: "$ git clone /brandguard-ai",
+      githubLink: "https://github.com/vivekbarnaon/brandguard-ai"
     }
   ];
 
@@ -262,13 +293,13 @@ export default function FeaturedProjects() {
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: false, margin: "-80px" }}
         transition={{ duration: 0.6 }}
         className="mb-14"
       >
         <div className="flex items-center gap-2 text-xs font-mono text-indigo-400 mb-2">
           <Layers className="w-3.5 h-3.5" />
-          <span>MODULE // 03.SHOWCASE</span>
+          <span>MODULE // 04.SHOWCASE</span>
         </div>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div>

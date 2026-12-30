@@ -106,13 +106,13 @@ export default function AchievementsEducation() {
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: false, margin: "-80px" }}
         transition={{ duration: 0.6 }}
         className="mb-14"
       >
         <div className="flex items-center gap-2 text-xs font-mono text-amber-400 mb-2">
           <Award className="w-3.5 h-3.5" />
-          <span>MODULE // 04.VERIFICATION</span>
+          <span>MODULE // 05.CREDENTIALS</span>
         </div>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div>
@@ -139,7 +139,7 @@ export default function AchievementsEducation() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#13141f]/85 backdrop-blur-md sketch-border flex flex-col justify-between"
         >
           <div className="sketch-tape opacity-0 hover:opacity-100 transition-opacity" />
@@ -218,7 +218,7 @@ export default function AchievementsEducation() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#13141f]/85 backdrop-blur-md sketch-border flex flex-col justify-between"
         >
           <div className="sketch-tape opacity-0 hover:opacity-100 transition-opacity" />

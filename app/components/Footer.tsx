@@ -161,7 +161,7 @@ export default function Footer() {
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto space-y-4"
         >
@@ -185,7 +185,7 @@ export default function Footer() {
           <motion.div
             initial={{ opacity: 0, x: -25 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#13141f]/90 backdrop-blur-md sketch-border relative"
           >
@@ -345,7 +345,7 @@ export default function Footer() {
           <motion.div
             initial={{ opacity: 0, x: 25 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 space-y-4"
           >

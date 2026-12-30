@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import CreativeSketchBackground from "./components/CreativeSketchBackground";
 import Navbar from "./components/Navbar";
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -39,7 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${geistMono.variable} font-mono bg-[#0c0d12] text-slate-100 min-h-screen relative antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden`}
+        className={`${spaceGrotesk.variable} ${geistMono.variable} ${spaceGrotesk.className} bg-[#0c0d12] text-slate-100 min-h-screen relative antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden`}
       >
         {/* Creative Sketch Background */}
         <CreativeSketchBackground />

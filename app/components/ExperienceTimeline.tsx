@@ -41,7 +41,7 @@ function TimelineCard({
     <motion.div
       initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
       whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: false, margin: "-80px" }}
       transition={{ duration: 0.6, delay: index * 0.15 }}
       className="relative flex flex-col md:flex-row items-start gap-6 group"
     >
@@ -52,8 +52,15 @@ function TimelineCard({
       </div>
 
       {/* Main Experience Card */}
-      <div className="md:ml-20 w-full p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#13141f]/85 backdrop-blur-md sketch-border hover:border-indigo-500/60 hover:shadow-[0_15px_35px_rgba(99,102,241,0.15)] transition-all duration-300">
-        <div className="sketch-tape opacity-0 group-hover:opacity-100 transition-opacity" />
+      <div className="relative md:ml-20 w-full p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#0f1018]/90 backdrop-blur-md hover:border-indigo-500/60 hover:shadow-[0_20px_45px_rgba(99,102,241,0.18)] transition-all duration-300">
+        {/* Corner Reticle Brackets */}
+        <span className="pointer-events-none absolute -top-[1px] -left-[1px] h-3.5 w-3.5 border-t-2 border-l-2 border-indigo-400/70 rounded-tl-sm transition-colors group-hover:border-indigo-400" />
+        <span className="pointer-events-none absolute -top-[1px] -right-[1px] h-3.5 w-3.5 border-t-2 border-r-2 border-sky-400/70 rounded-tr-sm transition-colors group-hover:border-sky-400" />
+        <span className="pointer-events-none absolute -bottom-[1px] -left-[1px] h-3.5 w-3.5 border-b-2 border-l-2 border-sky-400/70 rounded-bl-sm transition-colors group-hover:border-sky-400" />
+        <span className="pointer-events-none absolute -bottom-[1px] -right-[1px] h-3.5 w-3.5 border-b-2 border-r-2 border-amber-400/70 rounded-br-sm transition-colors group-hover:border-amber-400" />
+
+        {/* Top Gradient Accent Line */}
+        <div className="pointer-events-none absolute top-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-indigo-500/70 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
 
         {/* Header bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
@@ -165,6 +172,8 @@ export default function ExperienceTimeline() {
         "Supported 500+ concurrent users with low-latency room management."
       ],
       techTags: ["Node.js", "Socket.io", "Event-Driven Backend", "WebSockets", "Multiplayer Room Management", "High Concurrency"],
+      certificateUrl: "https://drive.google.com/file/d/1Kk21xJy4TzJAzK86gW1n-ujwgU7NpPeO/view?usp=sharing",
+      certificateLabel: "Jabzs Studio Certificate ↗",
       index: 1
     }
   ];
@@ -175,13 +184,13 @@ export default function ExperienceTimeline() {
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: false, margin: "-80px" }}
         transition={{ duration: 0.6 }}
         className="mb-14"
       >
         <div className="flex items-center gap-2 text-xs font-mono text-sky-400 mb-2">
           <GitBranch className="w-3.5 h-3.5" />
-          <span>MODULE // 02.EXPERIENCE</span>
+          <span>MODULE // 03.EXPERIENCE</span>
         </div>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div>

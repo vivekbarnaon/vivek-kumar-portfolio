@@ -1,270 +1,98 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef, useState } from "react";
+import Image from "next/image";
 
 export default function CreativeSketchCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
-    const ctx = canvas.getContext("2d", { alpha: true });
-    if (!ctx) return;
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    setTilt({ x: -y * 6, y: x * 6 });
+  };
 
-    let animId: number;
-    let isVisible = true;
-    let angleX = 0.45;
-    let angleY = 0;
-    let targetAngleY = 0;
-    let targetAngleX = 0.45;
-
-    const size = 520;
-    const dpr = typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
-    canvas.width = size * dpr;
-    canvas.height = size * dpr;
-
-    // Pause 3D rendering when out of viewport to free 100% CPU/GPU resources
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-        if (isVisible) {
-          animId = requestAnimationFrame(render);
-        }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(container);
-
-    // 3D Neural Nodes
-    const layers = [
-      { z: -130, count: 3, label: "INPUT" },
-      { z: -40, count: 4, label: "HIDDEN_1" },
-      { z: 40, count: 4, label: "HIDDEN_2" },
-      { z: 120, count: 3, label: "OUTPUT" }
-    ];
-
-    type Node3D = { x: number; y: number; z: number; layer: number; index: number; pulse: number };
-    const nodes: Node3D[] = [];
-
-    layers.forEach((layer, layerIdx) => {
-      const spreadY = 160;
-      const stepY = spreadY / (layer.count - 1 || 1);
-      for (let i = 0; i < layer.count; i++) {
-        const y = -spreadY / 2 + i * stepY;
-        const x = Math.sin(i * 1.5 + layerIdx) * 20;
-        nodes.push({
-          x,
-          y,
-          z: layer.z,
-          layer: layerIdx,
-          index: i,
-          pulse: Math.random() * Math.PI * 2
-        });
-      }
-    });
-
-    // 3D Isometric Sketch Core Geometry
-    const chipSize = 140;
-    const chipY = 60;
-    const chipCorners = [
-      { x: -chipSize, y: chipY, z: -chipSize },
-      { x: chipSize, y: chipY, z: -chipSize },
-      { x: chipSize, y: chipY, z: chipSize },
-      { x: -chipSize, y: chipY, z: chipSize },
-    ];
-
-    const siliconCoreSize = 70;
-    const siliconCorners = [
-      { x: -siliconCoreSize, y: chipY - 4, z: -siliconCoreSize },
-      { x: siliconCoreSize, y: chipY - 4, z: -siliconCoreSize },
-      { x: siliconCoreSize, y: chipY - 4, z: siliconCoreSize },
-      { x: -siliconCoreSize, y: chipY - 4, z: siliconCoreSize },
-    ];
-
-    const project = (x: number, y: number, z: number, ax: number, ay: number) => {
-      const cosY = Math.cos(ay);
-      const sinY = Math.sin(ay);
-      const x1 = x * cosY + z * sinY;
-      const z1 = -x * sinY + z * cosY;
-
-      const cosX = Math.cos(ax);
-      const sinX = Math.sin(ax);
-      const y2 = y * cosX - z1 * sinX;
-      const z2 = y * sinX + z1 * cosX;
-
-      const fov = 460;
-      const scale = fov / (fov + z2 + 300);
-      return {
-        x: size / 2 + x1 * scale,
-        y: size / 2 + y2 * scale,
-        scale,
-        depth: z2
-      };
-    };
-
-    let tick = 0;
-
-    const render = () => {
-      if (!isVisible) return;
-
-      tick += 0.015;
-      angleY += 0.007;
-
-      angleY += (targetAngleY - angleY) * 0.05;
-      angleX += (targetAngleX - angleX) * 0.05;
-
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, size, size);
-
-      // Hand-Drawn Framing Rings
-      ctx.strokeStyle = "rgba(99, 102, 241, 0.2)";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([6, 5]);
-      ctx.beginPath();
-      ctx.arc(size / 2, size / 2, 225, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.15)";
-      ctx.beginPath();
-      ctx.arc(size / 2, size / 2, 240, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Rotating Isometric Base
-      const projChip = chipCorners.map((p) => project(p.x, p.y, p.z, angleX, angleY));
-      ctx.beginPath();
-      ctx.moveTo(projChip[0].x, projChip[0].y);
-      for (let i = 1; i < projChip.length; i++) {
-        ctx.lineTo(projChip[i].x, projChip[i].y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = "rgba(99, 102, 241, 0.05)";
-      ctx.fill();
-      ctx.strokeStyle = "rgba(99, 102, 241, 0.5)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      // Silicon Core
-      const projSilicon = siliconCorners.map((p) => project(p.x, p.y, p.z, angleX, angleY));
-      ctx.beginPath();
-      ctx.moveTo(projSilicon[0].x, projSilicon[0].y);
-      for (let i = 1; i < projSilicon.length; i++) {
-        ctx.lineTo(projSilicon[i].x, projSilicon[i].y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = "rgba(56, 189, 248, 0.1)";
-      ctx.fill();
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-
-      // Synaptic Connections
-      for (let l = 0; l < layers.length - 1; l++) {
-        const currentLayerNodes = nodes.filter((n) => n.layer === l);
-        const nextLayerNodes = nodes.filter((n) => n.layer === l + 1);
-
-        currentLayerNodes.forEach((n1) => {
-          const p1 = project(n1.x, n1.y, n1.z, angleX, angleY);
-          nextLayerNodes.forEach((n2) => {
-            const p2 = project(n2.x, n2.y, n2.z, angleX, angleY);
-
-            ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
-            ctx.lineWidth = 0.85;
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-
-            // Flowing ink particle pulse
-            const pulseT = (tick * 1.3 + n1.index * 0.3 + n2.index * 0.4) % 1;
-            const packetX = p1.x + (p2.x - p1.x) * pulseT;
-            const packetY = p1.y + (p2.y - p1.y) * pulseT;
-
-            ctx.fillStyle = "#818cf8";
-            ctx.beginPath();
-            ctx.arc(packetX, packetY, 1.3, 0, Math.PI * 2);
-            ctx.fill();
-          });
-        });
-      }
-
-      // Draw Sketch Nodes
-      nodes.forEach((n) => {
-        const p = project(n.x, n.y, n.z, angleX, angleY);
-        const radius = Math.max(2.5, 4 * p.scale);
-
-        // Core
-        ctx.fillStyle = n.layer % 2 === 0 ? "#818cf8" : "#38bdf8";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Sketch ring
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 0.8;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius + 2, 0, Math.PI * 2);
-        ctx.stroke();
-      });
-
-      // Annotations
-      ctx.font = "10px monospace";
-      ctx.fillStyle = "rgba(129, 140, 248, 0.8)";
-      ctx.fillText("✎ AI_ARCHITECTURE // SKETCH", 20, 30);
-      ctx.fillText("MODEL: DEEP_NEURAL_FABRIC", 20, 46);
-
-      ctx.fillStyle = "rgba(56, 189, 248, 0.8)";
-      ctx.textAlign = "right";
-      ctx.fillText("LIVE_PROJECTION // 60fps", size - 20, 30);
-      ctx.textAlign = "left";
-
-      ctx.restore();
-      animId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = container.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      targetAngleY = x * 0.6;
-      targetAngleX = 0.45 + y * 0.25;
-    };
-
-    container.addEventListener("mousemove", handleMouseMove, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      container.removeEventListener("mousemove", handleMouseMove);
-      cancelAnimationFrame(animId);
-    };
-  }, []);
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full max-w-[500px] aspect-square mx-auto flex items-center justify-center p-3 rounded-2xl border border-white/10 bg-[#13141f]/70 backdrop-blur-md sketch-border shadow-[0_15px_40px_rgba(99,102,241,0.12)] group transform-gpu"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+      }}
+      className="relative w-full max-w-[460px] aspect-square mx-auto flex items-center justify-center p-5 rounded-2xl border border-white/10 bg-[#13141f]/80 backdrop-blur-md sketch-border shadow-[0_20px_50px_rgba(99,102,241,0.16)] transition-transform duration-200 ease-out group transform-gpu"
     >
       <div className="sketch-tape" />
-      {/* Corner sketch tags */}
-      <div className="absolute top-3 left-3 text-[10px] text-indigo-400/70 font-mono select-none">
-        ✎ [SKETCH #01]
+
+      {/* Ambient background glow */}
+      <div className="pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-tr from-indigo-500/15 via-transparent to-sky-400/15 opacity-70 group-hover:opacity-100 transition-opacity duration-500 blur-xl" />
+
+      {/* Corner HUD tags */}
+      <div className="absolute top-3 left-4 text-[10px] text-indigo-400/80 font-mono select-none tracking-wider">
+        ✎ [PORTRAIT_#01]
       </div>
-      <div className="absolute top-3 right-3 text-[10px] text-sky-400/70 font-mono select-none">
-        3D WIREFRAME ✦
+      <div className="absolute top-3 right-4 text-[10px] text-sky-400/80 font-mono select-none tracking-wider">
+        UI_FRAME ✦
       </div>
-      <div className="absolute bottom-3 left-3 text-[10px] text-slate-400/60 font-mono select-none">
-        + NEURAL-SILICON
+      <div className="absolute bottom-3 left-4 text-[10px] text-slate-400/70 font-mono select-none tracking-wider">
+        + VIVEK_KUMAR
       </div>
-      <div className="absolute bottom-3 right-3 text-[10px] text-amber-400/70 font-mono select-none">
-        INTERACTIVE ↺
+      <div className="absolute bottom-3 right-4 flex items-center gap-1.5 text-[10px] text-emerald-400/80 font-mono select-none tracking-wider">
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+        ONLINE
       </div>
 
-      <canvas ref={canvasRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
+      {/* Inner Unique UI Frame */}
+      <div className="relative w-full h-full my-3 rounded-xl p-[2px] bg-gradient-to-br from-indigo-500/50 via-sky-400/30 to-amber-400/40 shadow-[inset_0_0_20px_rgba(99,102,241,0.2)]">
+        {/* Corner Reticle Brackets */}
+        <span className="pointer-events-none absolute -top-1.5 -left-1.5 h-4 w-4 border-t-2 border-l-2 border-indigo-400 rounded-tl-sm" />
+        <span className="pointer-events-none absolute -top-1.5 -right-1.5 h-4 w-4 border-t-2 border-r-2 border-sky-400 rounded-tr-sm" />
+        <span className="pointer-events-none absolute -bottom-1.5 -left-1.5 h-4 w-4 border-b-2 border-l-2 border-sky-400 rounded-bl-sm" />
+        <span className="pointer-events-none absolute -bottom-1.5 -right-1.5 h-4 w-4 border-b-2 border-r-2 border-amber-400 rounded-br-sm" />
+
+        <div className="relative w-full h-full rounded-[10px] overflow-hidden bg-[#0c0d14]">
+          <Image
+            src="/mypic.png"
+            alt="Vivek Kumar"
+            fill
+            priority
+            sizes="(max-width: 768px) 90vw, 420px"
+            className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+
+          {/* Subtle Blueprint Grid & Vignette Overlay */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-20 mix-blend-overlay"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(129,140,248,0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(129,140,248,0.25) 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+            }}
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0d14]/80 via-transparent to-[#0c0d14]/20" />
+
+          {/* Bottom-left Floating Identity Chip */}
+          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 rounded-lg bg-[#13141f]/80 backdrop-blur-md border border-white/10">
+            <div className="flex flex-col">
+              <span className="text-[10px] font-mono text-indigo-300/80 uppercase tracking-widest">
+                AI &amp; Full-Stack
+              </span>
+              <span className="text-xs font-mono text-white/90 font-medium">
+                Vivek Kumar
+              </span>
+            </div>
+            <span className="px-2 py-0.5 text-[10px] font-mono rounded border border-sky-400/30 bg-sky-400/10 text-sky-300">
+              GEN_AI
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

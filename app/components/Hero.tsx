@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowDownRight, Sparkles, Code2, Compass, Pencil, FileText, ExternalLink } from "lucide-react";
+import { ArrowDownRight, Code2, FileText } from "lucide-react";
 import CreativeSketchCanvas from "./CreativeSketchCanvas";
 
 function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -31,8 +31,7 @@ function YoutubeIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 const typewriterLines = [
   "Vivek Kumar",
-  "Software Developer",
-  "Gen AI Engineer"
+  "Full-Stack + AI Developer"
 ];
 
 export default function Hero() {
@@ -65,15 +64,29 @@ export default function Hero() {
   }, [currentLineIndex, currentCharIndex]);
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section className="relative min-h-[90vh] flex flex-col justify-center pt-24 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Column: Typewriter & Introduction */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="lg:col-span-7 flex flex-col justify-center space-y-6 z-10"
+          className="lg:col-span-7 relative rounded-2xl border border-white/10 bg-[#13141f]/75 backdrop-blur-md p-6 sm:p-8 shadow-[0_20px_50px_rgba(99,102,241,0.12)] flex flex-col justify-center space-y-5 z-10"
         >
+          {/* Corner Reticle Brackets */}
+          <span className="pointer-events-none absolute -top-1 -left-1 h-4 w-4 border-t-2 border-l-2 border-indigo-400 rounded-tl-sm" />
+          <span className="pointer-events-none absolute -top-1 -right-1 h-4 w-4 border-t-2 border-r-2 border-sky-400 rounded-tr-sm" />
+          <span className="pointer-events-none absolute -bottom-1 -left-1 h-4 w-4 border-b-2 border-l-2 border-sky-400 rounded-bl-sm" />
+          <span className="pointer-events-none absolute -bottom-1 -right-1 h-4 w-4 border-b-2 border-r-2 border-amber-400 rounded-br-sm" />
+
+          {/* Top HUD Bar */}
+          <div className="flex items-center justify-between text-[10px] font-mono tracking-wider pb-2 border-b border-white/10">
+            <span className="text-indigo-400/80">✎ [PROFILE_SPEC // 01]</span>
+            <span className="flex items-center gap-1.5 text-emerald-400/90">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              OPEN TO ROLES
+            </span>
+          </div>
           {/* Typewriter Header */}
           <div className="space-y-1.5 font-mono">
             <div className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white flex items-center min-h-[1.2em]">
@@ -89,35 +102,26 @@ export default function Hero() {
               <span>
                 {displayedText[1] || (currentLineIndex > 1 ? typewriterLines[1] : "")}
               </span>
-              {currentLineIndex === 1 && (
+              {currentLineIndex >= 1 && (
                 <span className="inline-block w-2.5 h-7 sm:h-8 ml-1.5 bg-indigo-400 animate-pulse" />
-              )}
-            </div>
-
-            <div className="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-sky-400 flex items-center min-h-[1.2em]">
-              <span>
-                {displayedText[2] || (currentLineIndex >= 2 ? typewriterLines[2] : "")}
-              </span>
-              {currentLineIndex >= 2 && (
-                <span className="inline-block w-2.5 h-6 sm:h-7 ml-1.5 bg-sky-400 animate-pulse" />
               )}
             </div>
           </div>
 
           {/* Static Tagline with Marker Highlight effect */}
           <p className="text-base sm:text-lg text-slate-200 font-mono leading-relaxed border-l-2 border-indigo-500 pl-4 py-1 bg-gradient-to-r from-indigo-500/10 to-transparent">
-            Designing intelligent systems from concept to deployment.
+            Building production AI systems &amp; full-stack apps.
           </p>
 
           {/* Summary bullets */}
-          <div className="text-xs sm:text-sm text-slate-400 font-mono space-y-2 pt-1">
+          <div className="text-xs sm:text-sm text-slate-400 font-mono space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="text-indigo-400 font-bold">✎</span>
-              <span>B.Tech AI &amp; ML @ Heritage Institute of Technology (2023-2027)</span>
+              <span>B.Tech AI &amp; ML · Heritage Institute (2023–2027)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-sky-400 font-bold">✎</span>
-              <span>Research &amp; Engineering Experience: IIT Madras &amp; Jabzs Gaming Studio</span>
+              <span>Ex-Research &amp; Dev · IIT Madras &amp; Jabzs Gaming Studio</span>
             </div>
           </div>
 
@@ -136,7 +140,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/15 text-slate-300 hover:border-indigo-400 hover:text-white hover:bg-indigo-500/10 transition-all duration-300 font-mono text-xs tracking-wider"
             >
               <Code2 className="w-4 h-4 text-sky-400" />
-              <span>View Projects (3) ✦</span>
+              <span>View Projects (4) ✦</span>
             </a>
 
             <a
@@ -207,6 +211,35 @@ export default function Hero() {
           className="lg:col-span-5 flex justify-center items-center relative"
         >
           <CreativeSketchCanvas />
+        </motion.div>
+      </div>
+
+      {/* Animated Marquee Banner */}
+      <div className="mt-12 w-full max-w-7xl mx-auto overflow-hidden rounded-full border border-white/10 bg-[#0f1018]/80 backdrop-blur-md py-2.5">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+          className="flex items-center gap-8 whitespace-nowrap w-max font-mono text-xs tracking-widest text-slate-300"
+        >
+          {[
+            "FULL-STACK DEVELOPER",
+            "GEN-AI & ML ENGINEER",
+            "IIT MADRAS RESEARCH",
+            "JABZS GAMING STUDIO",
+            "NEXT.JS · PYTHON · NODE.JS",
+            "OPEN TO ROLES",
+            "FULL-STACK DEVELOPER",
+            "GEN-AI & ML ENGINEER",
+            "IIT MADRAS RESEARCH",
+            "JABZS GAMING STUDIO",
+            "NEXT.JS · PYTHON · NODE.JS",
+            "OPEN TO ROLES",
+          ].map((item, idx) => (
+            <span key={idx} className="inline-flex items-center gap-3">
+              <span className="text-indigo-400">✦</span>
+              <span>{item}</span>
+            </span>
+          ))}
         </motion.div>
       </div>
     </section>

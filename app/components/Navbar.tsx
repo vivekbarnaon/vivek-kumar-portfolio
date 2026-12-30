@@ -71,12 +71,12 @@ export default function Navbar() {
       {/* Floating Capsule Dock */}
       <motion.div
         initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className={`w-full max-w-5xl rounded-2xl pointer-events-auto transition-all duration-300 border ${
+        animate={{ y: 0, opacity: 1, scale: scrolled ? 0.98 : 1 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
+        className={`w-full rounded-2xl pointer-events-auto transition-all duration-300 border ${
           scrolled
-            ? "bg-[#10121d]/90 backdrop-blur-xl border-indigo-500/30 shadow-[0_12px_40px_rgba(0,0,0,0.7),0_0_20px_rgba(99,102,241,0.15)] py-2.5 px-4 sm:px-6"
-            : "bg-[#13141f]/70 backdrop-blur-md border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.4)] py-3 px-4 sm:px-6"
+            ? "max-w-4xl bg-[#0d0f18]/95 backdrop-blur-xl border-indigo-500/40 shadow-[0_14px_45px_rgba(0,0,0,0.75),0_0_24px_rgba(99,102,241,0.2)] py-2 px-4 sm:px-5"
+            : "max-w-5xl bg-[#13141f]/70 backdrop-blur-md border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.4)] py-3 px-4 sm:px-6"
         }`}
       >
         <div className="flex items-center justify-between">

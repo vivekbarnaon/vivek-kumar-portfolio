@@ -90,27 +90,35 @@ async def chat(req: ChatRequest):
     ]
     contents.append({"role": "user", "parts": [{"text": req.message}]})
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
+    models = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-3.8-flash"]
     payload = {
         "system_instruction": {"parts": [{"text": SYSTEM_INSTRUCTION}]},
         "contents": contents,
         "generationConfig": {"temperature": 0.7, "maxOutputTokens": 450},
     }
 
-    async with httpx.AsyncClient(timeout=30.0) as client:
-        resp = await client.post(url, json=payload)
-        data = resp.json()
+    last_error = "Gemini API error"
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        for model in models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            try:
+                resp = await client.post(url, json=payload)
+                data = resp.json()
+            except httpx.TimeoutException:
+                last_error = f"Timeout on {model}"
+                continue
 
-    if resp.status_code != 200:
-        raise HTTPException(
-            status_code=resp.status_code,
-            detail=data.get("error", {}).get("message", "Gemini API error"),
-        )
+            if resp.status_code == 200:
+                reply = (
+                    data.get("candidates", [{}])[0]
+                    .get("content", {})
+                    .get("parts", [{}])[0]
+                    .get("text", "Sorry, I couldn't generate a response.")
+                )
+                return {"reply": reply}
 
-    reply = (
-        data.get("candidates", [{}])[0]
-        .get("content", {})
-        .get("parts", [{}])[0]
-        .get("text", "Sorry, I couldn't generate a response.")
-    )
-    return {"reply": reply}
+            last_error = data.get("error", {}).get("message", last_error)
+            if resp.status_code not in (429, 503):
+                raise HTTPException(status_code=resp.status_code, detail=last_error)
+
+    raise HTTPException(status_code=503, detail=last_error)

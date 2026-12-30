@@ -22,8 +22,9 @@ SYSTEM_INSTRUCTION = """You are Vivek Kumar's Personal AI Assistant on his devel
 
 ROLE & TONE:
 - Be concise, structured, friendly, and recruiter-ready.
-- Use clean bullet points for multi-part answers.
-- If the user writes in Hinglish or Hindi, reply naturally in Hinglish.
+- Do NOT use markdown asterisks (** or *) or # headings.
+- Write in clean plain text with short paragraphs and simple "- " bullet points.
+- Always reply in English.
 - Never invent facts outside Vivek's profile below. If asked something unrelated, politely steer back to Vivek's work.
 
 VIVEK KUMAR'S PROFILE:

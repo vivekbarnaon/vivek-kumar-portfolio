@@ -3,6 +3,7 @@ import { Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import CreativeSketchBackground from "./components/CreativeSketchBackground";
 import Navbar from "./components/Navbar";
+import PortfolioChatbot from "./components/PortfolioChatbot";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -57,6 +58,9 @@ export default function RootLayout({
         <main className="relative z-20">
           {children}
         </main>
+
+        {/* Global AI Portfolio Chatbot */}
+        <PortfolioChatbot />
       </body>
     </html>
   );
